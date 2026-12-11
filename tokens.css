@@ -1,0 +1,119 @@
+/* KBank Branch Banking Design System — CSS Tokens
+ * Exported verbatim from Figma: Design-Ststem--AI- (mIPbnDxIZ4i15sp2pI4mIn)
+ */
+@font-face {
+  font-family: "Kurious Looped Cond";
+  src: url("./fonts/KuriousLoopedCond-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Kurious Looped Cond";
+  src: url("./fonts/KuriousLoopedCond-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Kurious Looped Cond";
+  src: url("./fonts/KuriousLoopedCond-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Kurious Looped Cond";
+  src: url("./fonts/KuriousLoopedCond-SemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Typography */
+  --font-family-primary: "Kurious Looped Cond", "Noto Sans Thai", "Sukhumvit Set", system-ui, -apple-system, sans-serif;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* Background Colors (14 Essential Tokens) */
+  --color-bg-kbank: #00A94F;
+  --color-bg-kbank-hover: #00873F;
+  --color-bg-kbank-active: #006530;
+  --color-bg-kbank-subtle: #EAF8F0;
+  --color-bg-kbank-secondary: #CCEEDC;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-canvas: #F4F3F9;
+  --color-bg-subtle: #DBDBDB;
+  --color-bg-disabled: #CCCCCC;
+  --color-bg-warning-subtle: #FFEFDB;
+  --color-bg-danger-subtle: #FDE5E2;
+  --color-bg-danger: #D74738;
+  --color-bg-danger-hover: #C44133;
+  --color-bg-overlay-dark: rgba(0, 0, 0, 0.5);
+
+  /* Text Colors */
+  --color-text-primary: #333333;
+  --color-text-secondary: #808080;
+  --color-text-disabled: #CCCCCC;
+  --color-text-inverse: #FFFFFF;
+  --color-text-kbank: #00A94F;
+  --color-text-kbank-strong: #006530;
+  --color-text-danger: #D74738;
+  --color-text-warning: #E79E49;
+  --color-text-warning-strong: #815A2D;
+
+  /* Icon Colors */
+  --color-icon-primary: #333333;
+  --color-icon-secondary: #808080;
+  --color-icon-disabled: #CCCCCC;
+  --color-icon-inverse: #FFFFFF;
+  --color-icon-kbank: #00A94F;
+  --color-icon-warning: #E79E49;
+  --color-icon-danger: #D74738;
+
+  /* Borders & Dividers */
+  --color-border-default: #CCCCCC;
+  --color-border-hover: #808080;
+  --color-border-focus: #00A94F;
+  --color-border-kbank: #00A94F;
+  --color-border-danger: #D74738;
+  --color-border-warning: #E79E49;
+  --color-border-disabled: #DBDBDB;
+  --color-divider-kbank: #00A94F;
+  --color-divider-subtle: #DBDBDB;
+  --color-divider-strong: #A6A6A6;
+
+  /* Spacing Scale */
+  --spacing-2: 2px;
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
+
+  /* Border Radius */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* Shadows & Focus Ring */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+  --focus-kbank: 0 0 0 3px rgba(0, 169, 79, 0.28);
+}
