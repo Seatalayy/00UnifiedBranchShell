@@ -288,7 +288,7 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
   align-items: center;
   justify-content: space-between;
   position: relative;
-  z-index: 12;
+  z-index: 30;
 }
 .topbar.has-no-tabs {
   box-shadow: var(--shadow-md);
@@ -1772,7 +1772,7 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
               <span>สาขา 027 (เสือป่า) · KTRN0294 · 09/12/2569</span>
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
-            <div id="tellerSessionMenu" style="display:none;position:absolute;right:0;top:calc(100% + 6px);width:260px;background:var(--color-bg-surface);border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);border:1px solid var(--color-divider-subtle);padding:8px;z-index:200;flex-direction:column;gap:4px;">
+            <div id="tellerSessionMenu" style="display:none;position:absolute;right:0;top:calc(100% + 8px);width:260px;background:var(--color-bg-surface);border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);border:1px solid var(--color-divider-subtle);padding:8px;z-index:200;flex-direction:column;gap:4px;">
               <button type="button" class="submenu-item" onclick="closeTellerSessionMenu();selectMenu('pd-proof', document.querySelector('#sidebarNav [data-view=pd-proof]'))">ตรวจยอดเงินสดในมือ (Teller Proof)</button>
               <button type="button" class="submenu-item" onclick="closeTellerSessionMenu();showDemoToast('เปิดหน้าต่างเปลี่ยนรหัสผ่าน (Change Password) — Demo Mode')">เปลี่ยนรหัสผ่าน (Change Password)</button>
               <button type="button" class="submenu-item" onclick="closeTellerSessionMenu();openLockOverlay()">ล็อกหน้าจอ (Lock Screen)</button>
