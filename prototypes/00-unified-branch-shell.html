@@ -1406,6 +1406,13 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
     .optional-toggle-box.is-open .optional-toggle-body {
       display: grid;
     }
+    .transfer-section-title {
+      margin: 0;
+      font-size: 18px;
+      line-height: 26px;
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text-kbank);
+    }
     @media (max-width: 1024px) {
       .sf-detail-layout { grid-template-columns: 1fr; }
     }
@@ -1785,10 +1792,24 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
     #sfResultCard.is-empty .sf-empty-note {
       display: inline-block;
     }
+    .transfer-section-title {
+      margin: 0;
+      font-size: 18px;
+      line-height: 26px;
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text-kbank);
+    }
     @media (max-width: 1024px) {
       .cash-summary-grid { grid-template-columns: 1fr; }
     }
 
+    .transfer-section-title {
+      margin: 0;
+      font-size: 18px;
+      line-height: 26px;
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text-kbank);
+    }
     @media (max-width: 1024px) {
       .nav-group-text,
       .menu-chevron,
@@ -2597,6 +2618,7 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
               <div class="form-body" id="pdStep1Body">
                 <!-- Standard Account / Transaction Code / Amount Grid -->
                 <div id="pdStdFields">
+                  <h3 class="transfer-section-title" id="pdFromHeading" style="display:none;margin-bottom:var(--spacing-16);">จาก</h3>
                   <div class="form-grid-2">
                     <div class="field-row">
                       <label class="field-label" for="pdField1" id="pdLbl1">Account<span class="req">*</span></label>
@@ -2621,6 +2643,7 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
                   </div>
 
                   <!-- Destination Account Row (Shown for Transfer / EFT) -->
+                  <h3 class="transfer-section-title" id="pdToHeading" style="display:none;margin-top:var(--spacing-24);">ไปยัง</h3>
                   <div class="form-grid-2" id="pdDestRow" style="display:none;margin-top:var(--spacing-16);">
                     <div class="field-row">
                       <label class="field-label" for="pdToAcc" id="pdToAccLbl">To Account<span class="req">*</span></label>
@@ -2713,8 +2736,59 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
                   </div>
                 </div>
 
-                <!-- Special Mode C: ORFT Inter-Bank Transfer (BORTR_Saving) -->
+                <!-- Special Mode C: ORFT Inter-Bank Transfer (Grouped: จาก -> ไปยัง) -->
                 <div id="pdOrftFields" style="display:none;">
+                  <h3 class="transfer-section-title" style="margin-bottom:var(--spacing-16);">จาก</h3>
+                  <div class="form-grid-2">
+                    <div class="field-row">
+                      <label class="field-label" for="pdOrftSender">Transferor Name<span class="req">*</span></label>
+                      <div class="field-col">
+                        <div class="input-box"><input id="pdOrftSender" type="text" placeholder="ชื่อผู้ขอโอน" /></div>
+                      </div>
+                    </div>
+                    <div class="field-row" id="pdOrftDebitRow" style="display:none;">
+                      <label class="field-label" for="pdOrftDebitAc">บัญชีหักโอน (SWTR)<span class="req">*</span></label>
+                      <div class="field-col">
+                        <div class="input-box"><input id="pdOrftDebitAc" type="text" placeholder="เลขที่บัญชีต้นทาง (เช่น 0272072361)" onchange="onPdAccountChanged(false)" onkeydown="if(event.key==='Enter'){event.preventDefault();onPdAccountChanged(true);}" /></div>
+                      </div>
+                    </div>
+                    <div class="field-row" id="pdOrftGlRow" style="display:none;">
+                      <label class="field-label" for="pdOrftGlAc">Debit G/L Account<span class="req">*</span></label>
+                      <div class="field-col">
+                        <div class="input-box"><input id="pdOrftGlAc" type="text" placeholder="เช่น 7451029600 - GL ORFT" /></div>
+                      </div>
+                    </div>
+                    <div class="field-row" id="pdOrftIpaRow" style="display:none;">
+                      <label class="field-label" for="pdOrftIpaRef">IPA Reference No.<span class="req">*</span></label>
+                      <div class="field-col">
+                        <div class="input-box"><input id="pdOrftIpaRef" type="text" placeholder="ระบุเลขอ้างอิงรายการ IPA" /></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-grid-2" style="margin-top:var(--spacing-16);">
+                    <div class="field-row">
+                      <label class="field-label" for="pdOrftPhone">Telephone No.</label>
+                      <div class="field-col">
+                        <div class="input-box"><input id="pdOrftPhone" type="text" placeholder="หมายเลขโทรศัพท์ผู้ขอโอน" /></div>
+                      </div>
+                    </div>
+                    <div id="pdOrftAmountSlot"></div>
+                  </div>
+                  <div class="form-grid-2" id="pdOrftFeeGrid" style="display:none;margin-top:var(--spacing-16);">
+                    <div class="field-row" id="pdOrftFeeRow">
+                      <label class="field-label" for="pdOrftFeeType">Fee Type (Inc./Exc.)<span class="req">*</span></label>
+                      <div class="field-col">
+                        <div class="input-box">
+                          <select id="pdOrftFeeType" onchange="refreshPdDerivedState()">
+                            <option value="1-Exclusive">1 - Exclusive (เงินสด / หักต่างหาก)</option>
+                            <option value="2-Inclusive">2 - Inclusive (หักจากยอดโอน)</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <h3 class="transfer-section-title" style="margin-top:var(--spacing-24);margin-bottom:var(--spacing-16);">ไปยัง</h3>
                   <div class="form-grid-2">
                     <div class="field-row">
                       <label class="field-label" for="pdOrftBank">To Bank<span class="req">*</span></label>
@@ -2747,49 +2821,7 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
                         <div class="input-box is-readonly"><input id="pdOrftToName" type="text" placeholder="กด Fetch Info เพื่อดึงชื่อบัญชี" readonly aria-readonly="true" tabindex="-1" /></div>
                       </div>
                     </div>
-                    <div class="field-row">
-                      <label class="field-label" for="pdOrftSender">Transferor Name<span class="req">*</span></label>
-                      <div class="field-col">
-                        <div class="input-box"><input id="pdOrftSender" type="text" placeholder="ชื่อผู้ขอโอน" /></div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="form-grid-2" style="margin-top:var(--spacing-16);">
-                    <div class="field-row">
-                      <label class="field-label" for="pdOrftPhone">Telephone No.</label>
-                      <div class="field-col">
-                        <div class="input-box"><input id="pdOrftPhone" type="text" placeholder="หมายเลขโทรศัพท์ผู้ขอโอน" /></div>
-                      </div>
-                    </div>
-                    <div class="field-row" id="pdOrftFeeRow" style="display:none;">
-                      <label class="field-label" for="pdOrftFeeType">Fee Type (Inc./Exc.)<span class="req">*</span></label>
-                      <div class="field-col">
-                        <div class="input-box">
-                          <select id="pdOrftFeeType" onchange="refreshPdDerivedState()">
-                            <option value="1-Exclusive">1 - Exclusive (เงินสด / หักต่างหาก)</option>
-                            <option value="2-Inclusive">2 - Inclusive (หักจากยอดโอน)</option>
-                          </select>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="field-row" id="pdOrftDebitRow">
-                      <label class="field-label" for="pdOrftDebitAc">บัญชีหักโอน (SWTR)<span class="req">*</span></label>
-                      <div class="field-col">
-                        <div class="input-box"><input id="pdOrftDebitAc" type="text" placeholder="เลขที่บัญชีต้นทาง (เช่น 0272072361)" onchange="onPdAccountChanged(false)" onkeydown="if(event.key==='Enter'){event.preventDefault();onPdAccountChanged(true);}" /></div>
-                      </div>
-                    </div>
-                    <div class="field-row" id="pdOrftGlRow" style="display:none;">
-                      <label class="field-label" for="pdOrftGlAc">Debit G/L Account<span class="req">*</span></label>
-                      <div class="field-col">
-                        <div class="input-box"><input id="pdOrftGlAc" type="text" placeholder="เช่น 7451029600 - GL ORFT" /></div>
-                      </div>
-                    </div>
-                    <div class="field-row" id="pdOrftIpaRow" style="display:none;">
-                      <label class="field-label" for="pdOrftIpaRef">IPA Reference No.<span class="req">*</span></label>
-                      <div class="field-col">
-                        <div class="input-box"><input id="pdOrftIpaRef" type="text" placeholder="ระบุเลขอ้างอิงรายการ IPA" /></div>
-                      </div>
-                    </div>
+                    <div id="pdOrftBookSlot"></div>
                   </div>
                 </div>
 
@@ -2847,6 +2879,7 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
 
                 <!-- Special Mode D: Bahtnet Details (PD Teller Manual p.111-119) -->
                 <div id="pdBahtnetFields" style="display:none;margin-bottom:var(--spacing-16);">
+                  <h3 class="transfer-section-title" style="margin-bottom:var(--spacing-16);">ไปยัง</h3>
                   <div class="form-grid-2">
                     <div class="field-row">
                       <label class="field-label" for="pdBnDest">Destination (เขตโอน)<span class="req">*</span></label>
@@ -2997,8 +3030,8 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
                 </div>
 
                 <!-- Amount & Common Options Row -->
-                <div class="form-grid-2">
-                  <div class="field-row">
+                <div class="form-grid-2" id="pdCommonAmountRow">
+                  <div class="field-row" id="pdAmountField">
                     <label class="field-label" for="pdAmount" id="pdLbl3">Amount<span class="req">*</span></label>
                     <div class="field-col">
                       <div class="input-box is-amount">
@@ -3008,7 +3041,7 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
                     </div>
                   </div>
 
-                  <div class="field-row is-center">
+                  <div class="field-row is-center" id="pdNoBookField">
                     <span class="field-label">สมุด / เอกสาร</span>
                     <label style="display:flex;align-items:center;gap:var(--spacing-8);cursor:pointer;font-size:16px;">
                       <input type="checkbox" id="pdNoBook" onchange="refreshPdDerivedState()" style="width:18px;height:18px;accent-color:var(--color-bg-kbank);" />
@@ -3915,6 +3948,13 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
 
       const stdFields = document.getElementById('pdStdFields');
       const destRow = document.getElementById('pdDestRow');
+      const fromHeading = document.getElementById('pdFromHeading');
+      const toHeading = document.getElementById('pdToHeading');
+      const commonAmountRow = document.getElementById('pdCommonAmountRow');
+      const amountField = document.getElementById('pdAmountField');
+      const noBookField = document.getElementById('pdNoBookField');
+      const orftAmountSlot = document.getElementById('pdOrftAmountSlot');
+      const orftBookSlot = document.getElementById('pdOrftBookSlot');
       const ccFields = document.getElementById('pdCreditCardFields');
       const qrFields = document.getElementById('pdQrFields');
       const orftFields = document.getElementById('pdOrftFields');
@@ -3928,6 +3968,14 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
 
       stdFields.style.display = 'block';
       destRow.style.display = 'none';
+      if (fromHeading) fromHeading.style.display = 'none';
+      if (toHeading) toHeading.style.display = 'none';
+      if (commonAmountRow && amountField && noBookField) {
+        commonAmountRow.style.display = 'grid';
+        if (amountField.parentElement !== commonAmountRow) commonAmountRow.prepend(amountField);
+        if (noBookField.parentElement !== commonAmountRow) commonAmountRow.appendChild(noBookField);
+        noBookField.style.display = 'flex';
+      }
       ccFields.style.display = 'none';
       qrFields.style.display = 'none';
       orftFields.style.display = 'none';
@@ -4007,16 +4055,21 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
         }
       } else if (m === 'pd-transfer') {
         if (t === 'Transfer') {
+          if (fromHeading) fromHeading.style.display = 'block';
+          if (toHeading) toHeading.style.display = 'block';
           destRow.style.display = 'grid';
           codes = ['CWTR - ถอนบัญชีกระแสรายวัน เพื่อโอน', 'SWTR - ถอนบัญชีออมทรัพย์ เพื่อโอน'];
           cardTitle = 'Transfer (From Account → To Account)';
         } else if (t === 'EFT') {
+          if (fromHeading) fromHeading.style.display = 'block';
+          if (toHeading) toHeading.style.display = 'block';
           destRow.style.display = 'grid';
           codes = ['CWEFT - ถอนเช็คเพื่อโอน EFT', 'SWEFT - ถอนออมทรัพย์เพื่อโอน EFT'];
           cardTitle = 'Transfer · EFT (รับฝากเช็ค/โอนข้ามเขตสำนักหักบัญชี)';
         } else if (t === 'Quick Cheque') {
           codes = ['QCWTR - รับฝากเช็คทันใจ (Quick Cheque)', 'QCCH - ถอน Quick Cheque เป็นเงินสด', 'QCTR - ถอน Quick Cheque เพื่อโอน'];
         } else if (t === 'Bahtnet') {
+          if (fromHeading) fromHeading.style.display = 'block';
           const sub = PD_STATE.subPill || 'Bahtnet · Transfer (BNCTR)';
           codes = sub.includes('Housing')
             ? ['CWTR - ถอนเช็คบุคคลสาขา เพื่อโอน Bahtnet (หักค่าธรรมเนียมจากเช็ค)', 'BNCTR - เครดิตบัญชีบาทเนต']
@@ -4025,14 +4078,25 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
         } else if (t === 'ORFT') {
           stdFields.style.display = 'none';
           orftFields.style.display = 'block';
+          if (orftAmountSlot && amountField) orftAmountSlot.appendChild(amountField);
+          if (commonAmountRow) commonAmountRow.style.display = 'none';
           const sub = PD_STATE.subPill || 'Cash';
           const isOrftTr = (sub === 'Transfer');
           const isOrftGl = (sub === 'G/L');
           const isOrftIpa = (sub === 'IPA');
           document.getElementById('pdOrftDebitRow').style.display = isOrftTr ? 'flex' : 'none';
-          document.getElementById('pdOrftFeeRow').style.display = isOrftTr ? 'flex' : 'none';
+          const feeGrid = document.getElementById('pdOrftFeeGrid');
+          if (feeGrid) feeGrid.style.display = isOrftTr ? 'grid' : 'none';
           document.getElementById('pdOrftGlRow').style.display = isOrftGl ? 'flex' : 'none';
           document.getElementById('pdOrftIpaRow').style.display = isOrftIpa ? 'flex' : 'none';
+          if (orftBookSlot && noBookField) {
+            if (sub === 'Cash') {
+              noBookField.style.display = 'none';
+            } else {
+              noBookField.style.display = 'flex';
+              orftBookSlot.appendChild(noBookField);
+            }
+          }
           if (isOrftGl && !document.getElementById('pdOrftGlAc').value) {
             document.getElementById('pdOrftGlAc').value = '7451029600 - GL ORFT';
           }
