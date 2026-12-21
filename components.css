@@ -456,6 +456,21 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
   border-color: var(--color-border-focus);
   box-shadow: var(--focus-kbank);
 }
+.input-box.is-readonly,
+.input-box:has(input[readonly]) {
+  background: var(--color-bg-canvas);
+  border-color: var(--color-border-subtle);
+  cursor: default;
+}
+.input-box.is-readonly:focus-within,
+.input-box:has(input[readonly]):focus-within {
+  border-color: var(--color-border-subtle);
+  box-shadow: none;
+}
+.input-box input[readonly] {
+  color: var(--color-text-secondary);
+  cursor: default;
+}
 .input-box input,
 .input-box select {
   border: none;
