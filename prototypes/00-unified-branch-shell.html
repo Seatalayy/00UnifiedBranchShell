@@ -1932,6 +1932,7 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
           <span class="menu-chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </button>
         <div class="submenu-list" id="subOpsGroup">
+          <button class="submenu-item" data-view="pd-open-close" onclick="selectMenu('pd-open-close', this)">เปิด-ปิด สาขา</button>
           <button class="submenu-item" data-view="pd-cash" onclick="selectMenu('pd-cash', this)">รับ-ส่งเงินสด (Cash)</button>
           <button class="submenu-item" data-view="pd-ec" onclick="selectMenu('pd-ec', this)">ยกเลิกรายการ (EC)</button>
           <button class="submenu-item" data-view="pd-gl" onclick="selectMenu('pd-gl', this)">บัญชีแยกประเภท (GL)</button>
@@ -3643,6 +3644,20 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
         title: 'บัญชีแยกประเภท (General Ledger)', pill: 'App เดิม: PD Teller → General Ledger',
         tabs: ['General Ledger'], subPills: [], cardTitle: 'General Ledger (GL)', badge: 'GL Entry',
         f1Label: 'GL Account', codes: ['GLDR - Debit GL', 'GLCR - Credit GL'], f3Label: 'Amount', f4Text: 'Print Slipless', showDock: false, supportsWizard: true
+      },
+      'pd-open-close': {
+        title: 'เปิด-ปิด สาขา (Open / Close Branch)', pill: 'App เดิม: PD Teller → Open/Close Branch',
+        tabs: ['เปิดสาขา (Open Branch)', 'ปิดสาขา (Close Branch)', 'สถานะสาขา (Branch Status)'],
+        subPills: [], cardTitle: 'เปิด-ปิด สาขา · สถานะการทำงานประจำวัน', badge: 'สาขาเปิดทำการ (Open)',
+        f1Label: 'รหัสสาขา (Branch)', codes: ['OPBR - เปิดสาขาประจำวัน (Open Branch)', 'CLBR - ปิดสาขาสิ้นวัน (Close Branch)', 'BRST - ตรวจสอบสถานะสาขา (Branch Status)'],
+        f3Label: 'วันที่ทำการ (พ.ศ.)', f4Text: 'ยืนยันโดยผู้มีอำนาจ (Supervisor)', showDock: false, supportsWizard: false,
+        listTitle: 'สถานะการเปิด-ปิดเครื่อง Teller ประจำสาขา 027 (สำนักถนนเสือป่า)',
+        listHead: ['Teller ID', 'ชื่อพนักงาน', 'สถานะเครื่อง', 'ยอดเงินสดในมือ', 'หมายเหตุ'],
+        listRows: [
+          ['KTRN0294', 'นางสาวกสิกรไทย พนักงาน', 'เปิดทำการ (Open)', '0.00', 'พร้อมปิดสิ้นวัน'],
+          ['KTRN0300', 'นายสมชาย ใจดี', 'ปิดยอดแล้ว (Closed)', '0.00', 'Teller Proof ปกติ'],
+          ['KTRN0322', 'ผู้จัดการสาขา (BR04)', 'หัวหน้าอนุมัติ (Active)', '0.00', 'มีสิทธิ์เปิด-ปิดสาขา']
+        ]
       },
       'pd-cash': {
         title: 'จัดการเงิน (Cash Management)', pill: 'App เดิม: PD Teller (Non-Fin) → Cash Management',
