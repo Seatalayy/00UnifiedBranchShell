@@ -55,11 +55,7 @@
   --color-bg-kbank-active: #006530;
   --color-bg-kbank-subtle: #EAF8F0;
   --color-bg-kbank-secondary: #CCEEDC;
-  --color-bg-kbank-dark: #006530;
-  --color-bg-kbank-deep: #003318;
-  --color-bg-kbank-bright: #D5FFE9;
   --color-bg-surface: #FFFFFF;
-  --color-bg-surface-hover: #F4F3F9;
   --color-bg-canvas: #F4F3F9;
   --color-bg-subtle: #DBDBDB;
   --color-bg-disabled: #CCCCCC;
@@ -239,7 +235,7 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
   transition: background 0.15s ease, color 0.15s ease;
 }
 .menu-item:hover:not(.is-disabled):not(.is-active) {
-  background: var(--color-bg-surface-hover);
+  background: var(--color-bg-canvas);
   color: var(--color-text-primary);
 }
 .menu-item.is-active {
@@ -506,7 +502,7 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
 .input-box {
   min-height: 40px;
   padding: var(--spacing-8) 14px;
-  border: 1px solid var(--color-border-default);
+  border: 1px solid var(--color-border-hover);
   border-radius: var(--radius-md);
   background: var(--color-bg-surface);
   display: flex;
@@ -521,17 +517,22 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
 .input-box.is-readonly,
 .input-box:has(input[readonly]) {
   background: var(--color-bg-canvas);
-  border-color: var(--color-border-subtle);
+  border-color: var(--color-border-default);
   cursor: default;
 }
 .input-box.is-readonly:focus-within,
 .input-box:has(input[readonly]):focus-within {
-  border-color: var(--color-border-subtle);
+  border-color: var(--color-border-default);
   box-shadow: none;
 }
 .input-box input[readonly] {
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
   cursor: default;
+}
+.input-box input::placeholder,
+.input-box textarea::placeholder {
+  color: var(--color-text-disabled);
+  opacity: 1;
 }
 .input-box input,
 .input-box select {
@@ -1130,7 +1131,7 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
       z-index: 10;
       padding: var(--spacing-16) var(--spacing-24);
       background: var(--color-bg-surface);
-      border-top: 1px solid var(--color-border-subtle);
+      border-top: 1px solid var(--color-divider-subtle);
       border-radius: 0;
       box-shadow: var(--shadow-xs);
     }
@@ -1202,7 +1203,7 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
       height: 20px;
       padding: 2px;
       border-radius: var(--radius-full);
-      background: #ccccd8;
+      background: var(--color-bg-disabled);
       display: inline-flex;
       align-items: center;
       transition: background-color 0.16s ease;
@@ -4514,7 +4515,7 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
         ov = document.createElement('div');
         ov.id = 'kbankLockOverlay';
         ov.style.cssText = 'position:fixed;inset:0;z-index:10000;background:rgba(17,24,39,0.65);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;';
-        ov.innerHTML = `<div style="background:#fff;border-radius:24px;padding:32px;width:360px;text-align:center;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;gap:16px;align-items:center;">
+        ov.innerHTML = `<div style="background:var(--color-bg-surface);border-radius:24px;padding:32px;width:360px;text-align:center;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;gap:16px;align-items:center;">
           <div style="width:48px;height:48px;border-radius:999px;background:var(--color-bg-kbank-subtle);color:var(--color-bg-kbank);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;">🔒</div>
           <h3 style="margin:0;font-size:20px;color:var(--color-text-primary);">ล็อกหน้าจอชั่วคราว (Lock Screen)</h3>
           <p style="margin:0;font-size:14px;color:var(--color-text-secondary);">KTRN0294 · สาขา 027 (เสือป่า)<br/>กดปุ่มด้านล่างเพื่อปลดล็อกกลับสู่หน้า Demo</p>

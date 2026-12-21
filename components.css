@@ -444,7 +444,7 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
 .input-box {
   min-height: 40px;
   padding: var(--spacing-8) 14px;
-  border: 1px solid var(--color-border-default);
+  border: 1px solid var(--color-border-hover);
   border-radius: var(--radius-md);
   background: var(--color-bg-surface);
   display: flex;
@@ -459,17 +459,22 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
 .input-box.is-readonly,
 .input-box:has(input[readonly]) {
   background: var(--color-bg-canvas);
-  border-color: var(--color-border-subtle);
+  border-color: var(--color-border-default);
   cursor: default;
 }
 .input-box.is-readonly:focus-within,
 .input-box:has(input[readonly]):focus-within {
-  border-color: var(--color-border-subtle);
+  border-color: var(--color-border-default);
   box-shadow: none;
 }
 .input-box input[readonly] {
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
   cursor: default;
+}
+.input-box input::placeholder,
+.input-box textarea::placeholder {
+  color: var(--color-text-disabled);
+  opacity: 1;
 }
 .input-box input,
 .input-box select {
@@ -724,7 +729,7 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
   flex-shrink: 0;
   padding: var(--spacing-16) var(--spacing-24);
   background: var(--color-bg-surface);
-  border-top: 1px solid var(--color-border-subtle);
+  border-top: 1px solid var(--color-divider-subtle);
   border-radius: 0;
   box-shadow: var(--shadow-xs);
 }
@@ -779,7 +784,7 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
   height: 20px;
   padding: 2px;
   border-radius: var(--radius-full);
-  background: #ccccd8;
+  background: var(--color-bg-disabled);
   display: inline-flex;
   align-items: center;
   transition: background-color 0.16s ease;
@@ -901,7 +906,7 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
   width: 32px;
   height: 32px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--color-border-subtle);
+  border: 1px solid var(--color-divider-subtle);
   background: var(--color-bg-surface);
   color: var(--color-text-primary);
   font-family: inherit;
