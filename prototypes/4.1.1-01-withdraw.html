@@ -65,7 +65,7 @@
                 <label class="field-label" for="accNo">เลขที่บัญชี<span class="req">*</span></label>
                 <div class="field-col">
                   <div class="input-box">
-                    <input id="accNo" type="text" value="027-2-53180-3" />
+                    <input id="accNo" type="text" value="027-2-53180-3" placeholder="ระบุเลขที่บัญชี" />
                     <span class="input-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7" cy="7" r="4.75" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
                   </div>
                 </div>
@@ -89,7 +89,7 @@
                 <label class="field-label" for="amount">จำนวนเงิน<span class="req">*</span></label>
                 <div class="field-col">
                   <div class="input-box is-amount">
-                    <input id="amount" type="text" value="50,000.00" onfocus="unformatAmountField(this)" onblur="formatAmountField(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();formatAmountField(this);}" />
+                    <input id="amount" type="text" value="50,000.00" placeholder="0.00" onfocus="unformatAmountField(this)" onblur="formatAmountField(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();formatAmountField(this);}" />
                     <span class="input-unit">บาท</span>
                   </div>
                 </div>
