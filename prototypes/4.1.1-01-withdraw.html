@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4.1.1-01 | ถอนเงินสด — KBank Branch Prototype</title>
+  <link rel="stylesheet" href="../tokens.css" />
+  <link rel="stylesheet" href="../components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar (Click KBank Branch header to test 280px <-> 72px collapse) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-header" onclick="document.getElementById('sidebar').classList.toggle('is-collapsed')" title="คลิกเพื่อพับ/ขยาย Sidebar (280px ↔ 72px)">
+        <span class="brand-mark"><svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M54.0183 28.1494C54.0183 42.3924 42.4669 53.9438 28.1865 53.9438C13.9435 53.9438 2.35472 42.3924 2.35472 28.1494C2.35472 13.9064 13.9061 2.31763 28.1865 2.31763C42.4669 2.31763 54.0183 13.9064 54.0183 28.1494Z" fill="white"/><path d="M41.1958 41.4951C39.9996 40.897 38.7659 40.2615 36.8594 40.2615C35.1771 40.2615 33.8313 40.897 32.5229 41.4951C31.1771 42.1306 29.7566 42.7662 27.8874 42.7662C26.2425 42.7662 24.9715 42.2054 23.6631 41.5699C22.2799 40.9344 20.8967 40.2989 18.9902 40.2989C17.308 40.2989 15.9622 40.897 14.6538 41.4951C13.2706 42.1306 11.85 42.7662 9.98085 42.7662C9.8687 42.7662 9.79394 42.7662 9.68179 42.7662C9.86871 42.9905 10.0556 43.2521 10.2799 43.4764C12.1491 43.4017 13.5696 42.7662 14.9528 42.168C16.2612 41.5699 17.4575 41.0465 18.9902 41.0465C20.7472 41.0465 22.0182 41.6447 23.364 42.2802C24.7098 42.9157 26.093 43.5512 27.8874 43.5512C29.9061 43.5512 31.4014 42.8783 32.822 42.2054C34.093 41.6073 35.3266 41.0465 36.8594 41.0465C38.579 41.0465 39.7005 41.6073 40.8967 42.2054C42.2052 42.8409 43.5136 43.5512 45.7192 43.5512C45.9435 43.3269 46.1304 43.0652 46.3173 42.8409C46.1304 42.8409 45.9435 42.8783 45.7565 42.8783C43.7005 42.7661 42.4295 42.1306 41.1958 41.4951Z" fill="#9A8B7D"/><path d="M36.86 41.6074C35.1778 41.6074 33.832 42.2429 32.5236 42.841C31.1778 43.4765 29.7572 44.112 27.888 44.112C26.2432 44.112 24.9722 43.5513 23.6637 42.9158C22.2806 42.2803 20.8974 41.6447 18.9908 41.6447C17.3086 41.6447 15.9628 42.2429 14.6544 42.841C13.4955 43.3644 12.2993 43.8877 10.8039 44.0373C10.9909 44.2616 11.2152 44.4485 11.4021 44.6728C12.7479 44.4485 13.832 43.9625 14.9161 43.4765C16.2245 42.8784 17.4208 42.355 18.9535 42.355C20.7105 42.355 21.9815 42.9532 23.3273 43.5887C24.6731 44.1868 26.0563 44.8597 27.8507 44.8597C29.8694 44.8597 31.3647 44.1868 32.7853 43.5139C34.0563 42.9158 35.2899 42.355 36.8226 42.355C38.5423 42.355 39.6637 42.9158 40.86 43.5139C41.9067 44.0373 42.9535 44.598 44.4862 44.7849C44.7105 44.5606 44.8974 44.3363 45.1217 44.1494C43.4021 44.0373 42.2806 43.4765 41.1965 42.9158C40.0002 42.2429 38.7665 41.6074 36.86 41.6074Z" fill="#9A8B7D"/><path d="M36.8596 42.9532C35.1773 42.9532 33.8315 43.5887 32.5231 44.1868C31.1773 44.8223 29.7567 45.4579 27.8876 45.4579C26.2427 45.4579 24.9717 44.8971 23.6633 44.2616C22.2801 43.6261 20.8969 42.9906 18.9904 42.9906C17.3082 42.9906 15.9624 43.5887 14.6539 44.1868C13.7941 44.5607 12.9343 44.9719 11.9624 45.1962C12.1867 45.3831 12.3736 45.57 12.5979 45.7569C13.4577 45.4952 14.2054 45.1588 14.953 44.8223C16.2614 44.2616 17.4577 43.7008 18.9904 43.7008C20.7474 43.7008 22.0184 44.299 23.3642 44.9345C24.71 45.5326 26.0932 46.2055 27.8876 46.2055C29.9063 46.2055 31.4016 45.5326 32.8222 44.8597C34.0932 44.2616 35.3268 43.7008 36.8596 43.7008C38.5792 43.7008 39.7007 44.2616 40.8969 44.8597C41.6446 45.2336 42.3923 45.6074 43.3268 45.8691C43.5511 45.6822 43.7754 45.4952 43.9624 45.3083C42.8782 45.084 42.0184 44.6354 41.196 44.2242C39.9998 43.5513 38.7661 42.9532 36.8596 42.9532Z" fill="#9A8B7D"/><path d="M36.8592 44.2615C35.1769 44.2615 33.8311 44.897 32.5227 45.4578C31.1769 46.0933 29.7563 46.7288 27.8872 46.7288C26.2423 46.7288 24.9713 46.1307 23.6629 45.5325C22.2797 44.897 20.8965 44.2241 18.99 44.2241C17.3078 44.2241 15.962 44.8223 14.6535 45.4204C14.1302 45.6447 13.6068 45.869 13.0835 46.0933C13.3078 46.2802 13.4947 46.4297 13.719 46.6166C14.1302 46.4671 14.5414 46.2802 14.9526 46.0933C16.261 45.4951 17.4573 44.9718 18.99 44.9718C20.747 44.9718 22.018 45.5699 23.3638 46.2054C24.7096 46.841 26.0928 47.4765 27.8872 47.4765C29.9059 47.4765 31.4012 46.8036 32.8218 46.1307C34.0928 45.5325 35.3264 44.9718 36.8592 44.9718C38.5788 44.9718 39.7003 45.5325 40.8965 46.1307C41.3077 46.355 41.719 46.5419 42.1676 46.7288C42.3919 46.5793 42.6162 46.3924 42.8031 46.2054C42.2423 45.9811 41.719 45.7195 41.1956 45.4578C39.9994 44.897 38.7657 44.2615 36.8592 44.2615Z" fill="#9A8B7D"/><path d="M36.8598 45.6077C35.1776 45.6077 33.8318 46.2059 32.5234 46.8414C31.1776 47.4769 29.757 48.1124 27.8878 48.1124C26.243 48.1124 24.972 47.5143 23.6635 46.9161C22.2804 46.2806 20.8972 45.6451 18.9906 45.6451C17.3084 45.6451 15.9626 46.2432 14.6542 46.8414C14.5047 46.9161 14.3551 46.9909 14.2056 47.0283C14.4299 47.1778 14.6542 47.3647 14.8785 47.5143C14.9159 47.5143 14.9159 47.4769 14.9533 47.4769C16.2617 46.8788 17.4579 46.3554 18.9906 46.3554C20.7477 46.3554 22.0187 46.9535 23.3645 47.589C24.7103 48.2245 26.0934 48.8601 27.8878 48.8601C29.9065 48.8601 31.4019 48.1872 32.8224 47.5143C34.0935 46.9161 35.3271 46.3554 36.8598 46.3554C38.5794 46.3554 39.7009 46.9161 40.8972 47.5143C40.9346 47.5517 41.0093 47.5516 41.0467 47.589C41.271 47.4395 41.4953 47.29 41.7196 47.1404C41.5327 47.0657 41.3832 46.9909 41.2336 46.8788C40 46.2432 38.7663 45.6077 36.8598 45.6077Z" fill="#9A8B7D"/><path d="M32.5239 48.1495C31.1781 48.785 29.7576 49.4205 27.8884 49.4205C26.2435 49.4205 24.9725 48.8598 23.6641 48.2242C22.2809 47.5887 20.8977 46.9532 18.9912 46.9532C17.6454 46.9532 16.4865 47.3644 15.4024 47.813C15.6641 47.9626 15.8884 48.1121 16.1501 48.2616C17.0473 47.8878 17.9445 47.6261 18.9912 47.6261C20.7482 47.6261 22.0192 48.2242 23.365 48.8598C24.7108 49.4953 26.094 50.1308 27.8884 50.1308C29.9071 50.1308 31.4024 49.4579 32.823 48.785C34.094 48.1869 35.3277 47.6261 36.8604 47.6261C38.094 47.6261 38.9912 47.8878 39.851 48.299C40.1127 48.1495 40.337 47.9999 40.5613 47.8504C39.552 47.3644 38.4305 46.9158 36.8604 46.9158C35.1781 46.9532 33.8323 47.5513 32.5239 48.1495Z" fill="#9A8B7D"/><path d="M28 51.4766C15.028 51.4766 4.48598 40.9346 4.48598 27.9626C4.48598 14.9907 15.028 4.4486 28 4.4486C40.972 4.4486 51.514 14.9907 51.514 27.9626C51.514 40.972 41.0093 51.4766 28 51.4766ZM28 0C12.5234 0 0 12.5234 0 28C0 43.4766 12.5234 56 28 56C43.4392 56 56 43.4766 56 28C56 12.5234 43.4766 0 28 0Z" fill="#EE3124"/><path d="M41.0844 21.0468C40.8974 21.9066 40.0376 22.8412 39.5517 23.215C38.4675 24.1122 31.2152 28.5234 30.3928 29.5328C29.5703 30.5421 29.4208 32.0374 29.4208 33.1963V41.7197H30.5423V39.5141C30.5423 38.7664 30.9535 37.5701 31.8507 36.6729C33.3461 35.1029 36.8227 33.1589 39.0657 31.5141C40.9722 30.1309 41.0844 28.2617 41.0844 26.6169V20.7851V21.0468Z" fill="#00A94F"/><path d="M29.4586 29.0095C30.2437 28.0002 37.7203 23.4394 38.8044 22.5796C39.8885 21.7198 41.1222 20.374 41.1222 18.6918V9.15906C41.1222 10.5049 40.3745 11.5142 39.4025 12.7852C38.3184 14.2432 33.2717 16.9348 30.8044 18.6918C28.3371 20.4488 27.4773 22.1684 27.4773 24.3366V41.7572H28.5988V32.6731C28.5614 31.5142 28.6362 30.0189 29.4586 29.0095Z" fill="#00A94F"/><path d="M23.7763 19.1773C21.4959 17.4203 16.8604 13.682 16.2997 12.9343C15.7763 12.1867 14.5427 10.8409 14.5427 9.2334V18.0932C14.5427 19.3642 15.1408 21.6446 17.3464 23.2521C19.552 24.8596 22.6548 27.2147 23.5894 28.1493C24.524 29.0839 25.3838 30.7661 25.3838 33.196V41.7568H26.5053V24.7474C26.5427 21.9437 26.0567 20.897 23.7763 19.1773Z" fill="#00A94F"/></svg></span>
+        <span class="brand-title">KBank Branch</span>
+      </div>
+      <nav class="menu-list">
+        <button class="menu-item"><span class="menu-icon">↓</span><span class="menu-label">ฝากเงิน (Deposit)</span></button>
+        <button class="menu-item is-active"><span class="menu-icon">↑</span><span class="menu-label">ถอนเงิน (Withdraw)</span></button>
+        <button class="menu-item"><span class="menu-icon">⇄</span><span class="menu-label">โอนเงิน (Transfer)</span></button>
+        <button class="menu-item"><span class="menu-icon">☑</span><span class="menu-label">เช็ค / เคลียร์ริ่ง (Cheque)</span></button>
+        <button class="menu-item"><span class="menu-icon">▤</span><span class="menu-label">บัญชีแยกประเภท (GL)</span></button>
+        <button class="menu-item"><span class="menu-icon">🧾</span><span class="menu-label">ค่าธรรมเนียม (Manual Fee)</span></button>
+        <button class="menu-item is-disabled" disabled><span class="menu-icon">%</span><span class="menu-label">ปรับดอกเบี้ย (Interest)</span></button>
+        <button class="menu-item"><span class="menu-icon">💵</span><span class="menu-label">จัดการเงินสด (Cash)</span></button>
+        <button class="menu-item"><span class="menu-icon">📄</span><span class="menu-label">ชำระบิล (Bill Payment)</span></button>
+        <button class="menu-item"><span class="menu-icon">🎫</span><span class="menu-label">ตั๋วแลกเงิน (CO GC DD)</span></button>
+        <button class="menu-item"><span class="menu-icon">🌐</span><span class="menu-label">บาทเนต (Bahtnet)</span></button>
+        <button class="menu-item"><span class="menu-icon">💱</span><span class="menu-label">เงินต่างประเทศ (Foreign)</span></button>
+        <button class="menu-item is-disabled" disabled><span class="menu-icon">📈</span><span class="menu-label">ตราสารหนี้ (Bond Market)</span></button>
+        <button class="menu-item is-disabled" disabled><span class="menu-icon">📑</span><span class="menu-label">แยกประเภท FX (FX GL)</span></button>
+        <button class="menu-item"><span class="menu-icon">🏛</span><span class="menu-label">ชำระสินเชื่อ (Loan/PN)</span></button>
+        <button class="menu-item"><span class="menu-icon">🛡</span><span class="menu-label">ปิดยอดสินเชื่อ (Payoff)</span></button>
+        <button class="menu-item is-disabled" disabled><span class="menu-icon">☆</span><span class="menu-label">ชำระพิเศษ (Special Pay)</span></button>
+      </nav>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-column">
+      <header class="topbar">
+        <h1 class="topbar-title">ถอนเงินสด</h1>
+        <div class="teller-meta-pill">สาขา 027 (เสือป่า) · KTRN0294 · 21/01/2562</div>
+      </header>
+
+      <div class="tabs-bar">
+        <button class="tab-item is-active">เงินสด (Cash)</button>
+        <button class="tab-item">Quick Cheque</button>
+        <button class="tab-item">Credit Card</button>
+        <button class="tab-item">QR Code</button>
+      </div>
+
+      <main class="content-area">
+        <section class="section-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2 class="card-title">ข้อมูลการทำรายการถอนเงิน (Withdraw · Cash)</h2>
+            </div>
+            <span class="badge badge-success"><span class="badge-dot"></span>Step 1/4 · ระบุบัญชีและยอดเงิน</span>
+          </div>
+
+          <div class="form-body">
+            <div class="form-grid-2">
+              <div class="field-row">
+                <label class="field-label" for="accNo">เลขที่บัญชี<span class="req">*</span></label>
+                <div class="field-col">
+                  <div class="input-box">
+                    <input id="accNo" type="text" value="027-2-53180-3" />
+                    <span class="input-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7" cy="7" r="4.75" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <label class="field-label" for="tranCode">รหัสรายการ<span class="req">*</span></label>
+                <div class="field-col">
+                  <div class="input-box">
+                    <select id="tranCode">
+                      <option value="SWCH" selected>SWCH - ถอนบัญชีออมทรัพย์ เป็นเงินสด</option>
+                      <option value="SCOCH">SCOCH - ปิดบัญชีออมทรัพย์ เป็นเงินสด</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-row">
+                <label class="field-label" for="amount">จำนวนเงิน<span class="req">*</span></label>
+                <div class="field-col">
+                  <div class="input-box is-amount">
+                    <input id="amount" type="text" value="50,000.00" onfocus="unformatAmountField(this)" onblur="formatAmountField(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();formatAmountField(this);}" />
+                    <span class="input-unit">บาท</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field-row is-center">
+                <span class="field-label">ตัวเลือกการพิมพ์</span>
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:15px;">
+                  <input type="checkbox" id="slipless" style="width:18px;height:18px;accent-color:var(--color-bg-kbank);" />
+                  <span>ไม่พิมพ์ใบคำขอถอนเงิน (Print Slipless)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <button class="btn btn-outline btn-md" onclick="document.getElementById('amount').value='';document.getElementById('slipless').checked=false;">ล้างข้อมูล</button>
+              <button class="btn btn-primary btn-md">ถัดไป: กรอกรายละเอียดเพิ่มเติม ›</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Docked Bottom Account Information -->
+      <section class="docked-bottom">
+        <div class="card-header">
+          <h2 class="card-title">ข้อมูลบัญชี (Account Information)</h2>
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('sigModal').classList.add('is-open')">ดูตัวอย่างลายเซ็น (Signature)</button>
+        </div>
+
+        <div class="docked-tabs">
+          <button class="tab-item is-active" onclick="switchDockTab(this, 0)">ข้อมูลบัญชี (Account Info)</button>
+          <button class="tab-item" onclick="switchDockTab(this, 1)">ข้อมูลลูกค้า</button>
+          <button class="tab-item" onclick="switchDockTab(this, 2)">รายการบัญชี</button>
+          <button class="tab-item" onclick="switchDockTab(this, 3)">ข้อผิดพลาด</button>
+        </div>
+
+        <div class="account-split" id="dockTab0">
+          <div class="kv-group">
+            <div class="kv-item"><span class="kv-label">ชื่อบัญชี</span><span class="kv-value is-highlight">ทิพณภา ทุยประสิทธิ์</span></div>
+            <div class="kv-item"><span class="kv-label">ประเภทบัญชี</span><span class="kv-value">บัญชีเงินฝากออมทรัพย์ (2001)</span></div>
+            <div class="kv-item"><span class="kv-label">สาขาเจ้าของบัญชี</span><span class="kv-value">027 - สาขาสำนักถนนเสือป่า</span></div>
+            <div class="kv-item"><span class="kv-label">อัตราดอกเบี้ย</span><span class="kv-value">0.50000%</span></div>
+          </div>
+          <div class="kv-group balances-box">
+            <div class="kv-item"><span class="kv-label">ยอดเงินที่ใช้ได้</span><span class="kv-value is-amount is-highlight">9,438,686.09 บาท</span></div>
+            <div class="kv-item"><span class="kv-label">ยอดเงินปัจจุบัน</span><span class="kv-value is-amount">9,438,686.09 บาท</span></div>
+            <div class="kv-item"><span class="kv-label">เช็คกันเงิน (Cheque)</span><span class="kv-value is-amount">0.00 บาท</span></div>
+            <div class="kv-item"><span class="kv-label">เงินอายัด (Holds)</span><span class="kv-value is-amount">0.00 บาท</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Signature Preview Modal (FormModal Pattern) -->
+  <div class="modal-backdrop" id="sigModal" onclick="if(event.target===this)this.classList.remove('is-open')">
+    <div class="form-modal">
+      <div class="card-header">
+        <h3 class="card-title">ตัวอย่างลายเซ็น (Signature Verification)</h3>
+        <button class="btn btn-ghost btn-sm" onclick="document.getElementById('sigModal').classList.remove('is-open')">✕</button>
+      </div>
+      <div style="background:var(--color-bg-canvas);border:1px dashed var(--color-border-default);border-radius:var(--radius-md);height:160px;display:flex;align-items:center;justify-content:center;color:var(--color-text-secondary);">
+        ตัวอย่างลายเซ็นเจ้าของบัญชี: ทิพณภา ทุยประสิทธิ์ (เงื่อนไข: ลงนามคนเดียว)
+      </div>
+      <div style="display:flex;gap:12px;justify-content:flex-end;">
+        <button class="btn btn-secondary btn-md" onclick="document.getElementById('sigModal').classList.remove('is-open')">ปิดหน้าต่าง</button>
+        <button class="btn btn-primary btn-md" onclick="document.getElementById('sigModal').classList.remove('is-open')">ยืนยันลายเซ็นถูกต้อง</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchDockTab(btn) {
+      btn.parentElement.querySelectorAll('.tab-item').forEach(el => el.classList.remove('is-active'));
+      btn.classList.add('is-active');
+    }
+    function formatAmountField(el) {
+      if (!el) return;
+      const raw = String(el.value || '').replace(/,/g, '').trim();
+      if (!raw) return;
+      const num = parseFloat(raw);
+      if (!Number.isFinite(num)) return;
+      el.value = num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function unformatAmountField(el) {
+      if (!el) return;
+      const raw = String(el.value || '').replace(/,/g, '').trim();
+      if (!raw) return;
+      el.value = /\.00$/.test(raw) ? raw.replace(/\.00$/, '') : raw;
+    }
+  </script>
+</body>
+</html>
