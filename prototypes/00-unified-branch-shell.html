@@ -2747,9 +2747,14 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
                       </div>
                     </div>
                     <div class="field-row" id="pdOrftDebitRow" style="display:none;">
-                      <label class="field-label" for="pdOrftDebitAc">บัญชีหักโอน (SWTR)<span class="req">*</span></label>
+                      <label class="field-label" for="pdOrftDebitAc">บัญชีหักโอน (Account)<span class="req">*</span></label>
                       <div class="field-col">
-                        <div class="input-box"><input id="pdOrftDebitAc" type="text" placeholder="เลขที่บัญชีต้นทาง (เช่น 0272072361)" onchange="onPdAccountChanged(false)" onkeydown="if(event.key==='Enter'){event.preventDefault();onPdAccountChanged(true);}" /></div>
+                        <div class="input-box">
+                          <input id="pdOrftDebitAc" type="text" placeholder="เลขที่บัญชีต้นทาง (เช่น 0272072361)" onchange="onPdAccountChanged(false)" onkeydown="if(event.key==='Enter'){event.preventDefault();onPdAccountChanged(true);}" />
+                          <button type="button" class="icon-btn-search" title="ค้นหาบัญชีหักโอน" onclick="openAccSearchModal('orftDebit')">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7" cy="7" r="4.75" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                          </button>
+                        </div>
                       </div>
                     </div>
                     <div class="field-row" id="pdOrftGlRow" style="display:none;">
@@ -2782,6 +2787,17 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
                           <select id="pdOrftFeeType" onchange="refreshPdDerivedState()">
                             <option value="1-Exclusive">1 - Exclusive (เงินสด / หักต่างหาก)</option>
                             <option value="2-Inclusive">2 - Inclusive (หักจากยอดโอน)</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="field-row" id="pdOrftDebitCodeRow">
+                      <label class="field-label" for="pdOrftDebitCode">Transaction Code<span class="req">*</span></label>
+                      <div class="field-col">
+                        <div class="input-box">
+                          <select id="pdOrftDebitCode" onchange="refreshPdDerivedState()">
+                            <option value="SWTR">SWTR - ถอนบัญชีออมทรัพย์เพื่อโอน</option>
+                            <option value="CWTR">CWTR - ถอนบัญชีกระแสรายวันเพื่อโอน</option>
                           </select>
                         </div>
                       </div>
@@ -4257,6 +4273,10 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
       const info = ACCOUNT_BOOK[raw];
       if (info) {
         autoPickTranCodeForAccount(raw, info);
+        const orftDebitSel = document.getElementById('pdOrftDebitCode');
+        if (orftDebitSel && PD_STATE.menu === 'pd-transfer' && PD_STATE.tab === 'ORFT') {
+          orftDebitSel.value = (info.type === 'CURRENT') ? 'CWTR' : 'SWTR';
+        }
         document.getElementById('dockAccTitle').textContent = info.title;
         document.getElementById('dockAccProduct').textContent = info.product;
         document.getElementById('dockAccBranch').textContent = info.branch;
@@ -4528,12 +4548,14 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
             leg('IPACR', '7451029699', 'พักรายการ IPA', amt, 'DEBIT')
           ];
         }
+        const orftDebitCode = (document.getElementById('pdOrftDebitCode')?.value || 'SWTR');
+        const orftDebitDesc = orftDebitCode === 'CWTR' ? 'ถอนบัญชีกระแสรายวันเพื่อโอน' : 'ถอนบัญชีออมทรัพย์เพื่อโอน';
         const rows = [
           leg('BORTR', '7451029600', 'โอน ORFT โดยหักจากบัญชี', amt, 'CREDIT'),
           leg('FEEBOR2', '0004634902', 'ค่าธรรมเนียม ORFT', 0, 'CREDIT', ''),
           leg('WSMSFEE', '0004639999', 'ลดหย่อนค่าธรรมเนียม ส่ง SMS', 0, 'DEBIT', '')
         ];
-        if (debitAc) rows.push(leg('SWTR', debitAc, 'ถอนบัญชีออมทรัพย์เพื่อโอน', amt, 'DEBIT'));
+        if (debitAc) rows.push(leg(orftDebitCode, debitAc, orftDebitDesc, amt, 'DEBIT'));
         rows.push(leg('WFEE1', '0004634902', 'ลดหย่อนค่าธรรมเนียม รายการถอน', 0, 'DEBIT', ''));
         return rows;
       }
@@ -4915,9 +4937,10 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
       let items = [];
       if (m === 'pd-transfer' && t === 'ORFT' && PD_STATE.subPill === 'Transfer') {
         const debitAc = document.getElementById('pdOrftDebitAc').value.trim() || '0272072361';
+        const debitCode = document.getElementById('pdOrftDebitCode')?.value || 'SWTR';
         items = [
           { id: 'chkOrftReq', title: '1. พิมพ์ Validation บนใบคำขอโอน (BORTR)', meta: `${title} · ไปยัง ${acc} · ${amt} บาท` },
-          { id: 'chkOrftDebit', title: '2. พิมพ์ Validation บนใบถอน/หักบัญชี (SWTR)', meta: `หักบัญชี ${debitAc} · Ref.000000010004` }
+          { id: 'chkOrftDebit', title: `2. พิมพ์ Validation บนใบถอน/หักบัญชี (${debitCode})`, meta: `หักบัญชี ${debitAc} · Ref.000000010004` }
         ];
       } else if (m === 'pd-transfer' && t === 'ORFT' && PD_STATE.subPill === 'Cash') {
         items = [
@@ -5015,6 +5038,9 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
       if (PD_STATE.searchTarget === 'to') {
         document.getElementById('pdToAcc').value = accNo;
         onPdToAccountChanged();
+      } else if (PD_STATE.searchTarget === 'orftDebit') {
+        document.getElementById('pdOrftDebitAc').value = accNo;
+        onPdAccountChanged(false);
       } else {
         document.getElementById('pdField1').value = accNo;
         onPdAccountChanged(true);
