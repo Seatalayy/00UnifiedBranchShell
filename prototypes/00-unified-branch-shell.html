@@ -2746,6 +2746,14 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
                         <div class="input-box"><input id="pdOrftSender" type="text" placeholder="ชื่อผู้ขอโอน" /></div>
                       </div>
                     </div>
+                    <div class="field-row">
+                      <label class="field-label" for="pdOrftPhone">Telephone No.</label>
+                      <div class="field-col">
+                        <div class="input-box"><input id="pdOrftPhone" type="text" placeholder="หมายเลขโทรศัพท์ผู้ขอโอน" /></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-grid-2" id="pdOrftSourceGrid" style="display:none;margin-top:var(--spacing-16);">
                     <div class="field-row" id="pdOrftDebitRow" style="display:none;">
                       <label class="field-label" for="pdOrftDebitAc">บัญชีหักโอน (Account)<span class="req">*</span></label>
                       <div class="field-col">
@@ -2770,15 +2778,6 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
                       </div>
                     </div>
                   </div>
-                  <div class="form-grid-2" style="margin-top:var(--spacing-16);">
-                    <div class="field-row">
-                      <label class="field-label" for="pdOrftPhone">Telephone No.</label>
-                      <div class="field-col">
-                        <div class="input-box"><input id="pdOrftPhone" type="text" placeholder="หมายเลขโทรศัพท์ผู้ขอโอน" /></div>
-                      </div>
-                    </div>
-                    <div id="pdOrftAmountSlot"></div>
-                  </div>
                   <div class="form-grid-2" id="pdOrftFeeGrid" style="display:none;margin-top:var(--spacing-16);">
                     <div class="field-row" id="pdOrftFeeRow">
                       <label class="field-label" for="pdOrftFeeType">Fee Type (Inc./Exc.)<span class="req">*</span></label>
@@ -2802,6 +2801,9 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div class="form-grid-2" style="margin-top:var(--spacing-16);">
+                    <div id="pdOrftAmountSlot"></div>
                   </div>
 
                   <h3 class="transfer-section-title" style="margin-top:var(--spacing-24);margin-bottom:var(--spacing-16);">ไปยัง</h3>
@@ -4100,6 +4102,8 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
           const isOrftTr = (sub === 'Transfer');
           const isOrftGl = (sub === 'G/L');
           const isOrftIpa = (sub === 'IPA');
+          const srcGrid = document.getElementById('pdOrftSourceGrid');
+          if (srcGrid) srcGrid.style.display = (isOrftTr || isOrftGl || isOrftIpa) ? 'grid' : 'none';
           document.getElementById('pdOrftDebitRow').style.display = isOrftTr ? 'flex' : 'none';
           const feeGrid = document.getElementById('pdOrftFeeGrid');
           if (feeGrid) feeGrid.style.display = isOrftTr ? 'grid' : 'none';
