@@ -534,6 +534,126 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
   color: var(--color-text-disabled);
   opacity: 1;
 }
+.date-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-icon-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  transition: color 0.14s ease, background-color 0.14s ease;
+}
+.date-trigger-btn:hover {
+  color: var(--color-icon-kbank);
+  background: var(--color-bg-kbank-subtle);
+}
+.ds-calendar-popover {
+  position: fixed;
+  z-index: 300;
+  width: 296px;
+  padding: var(--spacing-16);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-divider-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  display: none;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+.ds-calendar-popover.is-open { display: flex; }
+.ds-cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+}
+.ds-cal-nav-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-divider-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  color: var(--color-icon-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.ds-cal-nav-btn:hover {
+  border-color: var(--color-border-kbank);
+  color: var(--color-icon-kbank);
+  background: var(--color-bg-kbank-subtle);
+}
+.ds-cal-selects {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  flex: 1;
+}
+.ds-cal-selects select {
+  border: 1px solid var(--color-divider-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  padding: var(--spacing-4) var(--spacing-8);
+  cursor: pointer;
+  flex: 1;
+}
+.ds-cal-weekdays,
+.ds-cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--spacing-4);
+  text-align: center;
+}
+.ds-cal-weekdays span {
+  font-size: 12px;
+  line-height: 24px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+.ds-cal-day {
+  height: 32px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.ds-cal-day:hover {
+  background: var(--color-bg-kbank-subtle);
+  color: var(--color-text-kbank-strong);
+}
+.ds-cal-day.is-selected {
+  background: var(--color-bg-kbank);
+  color: var(--color-text-inverse);
+  font-weight: var(--font-weight-semibold);
+}
+.ds-cal-day.is-today:not(.is-selected) {
+  border: 1px solid var(--color-border-kbank);
+  color: var(--color-text-kbank);
+  font-weight: var(--font-weight-medium);
+}
+.ds-cal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--spacing-8);
+  border-top: 1px solid var(--color-divider-subtle);
+}
 .input-box input,
 .input-box select {
   border: none;
@@ -2219,12 +2339,12 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
                   <div class="field-row"><label class="field-label">นามสกุล [อังกฤษ] *</label><div class="field-col"><div class="input-box"><input type="text" value="KANTIMA" placeholder="Last Name (EN)" /></div></div></div>
                 </div>
                 <div class="form-grid-2">
-                  <div class="field-row"><label class="field-label">วันเดือนปีเกิด *</label><div class="field-col"><div class="input-box"><input type="text" value="12 / 10 / 2531" placeholder="วว / ดด / ปปปป" /></div></div></div>
+                  <div class="field-row"><label class="field-label" for="sfEditDob">วันเดือนปีเกิด *</label><div class="field-col"><div class="input-box"><input id="sfEditDob" type="text" value="12 / 10 / 2531" placeholder="วว / ดด / ปปปป" onclick="openThaiDatePicker(this)" /><button type="button" class="date-trigger-btn" aria-label="เลือกวันเดือนปีเกิด" onclick="openThaiDatePicker(document.getElementById('sfEditDob'))"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12.5" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M3 8.5H17M6.5 2.5V5.5M13.5 2.5V5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div></div></div>
                   <div class="field-row"><label class="field-label">สัญชาติ / เพศ *</label><div class="field-col"><div class="input-box"><select><option>TH - ไทย · หญิง</option><option>TH - ไทย · ชาย</option></select></div></div></div>
                 </div>
                 <div class="form-grid-2">
                   <div class="field-row"><label class="field-label">ออกโดย / วันที่ออก *</label><div class="field-col"><div class="input-box"><input type="text" value="อำเภอวังสะพุง/เลย (17/07/2558)" placeholder="ระบุสถานที่และวันที่ออก" /></div></div></div>
-                  <div class="field-row"><label class="field-label">วันที่หมดอายุ *</label><div class="field-col"><div class="input-box"><input type="text" value="11 / 10 / 2566" placeholder="วว / ดด / ปปปป" /></div></div></div>
+                  <div class="field-row"><label class="field-label" for="sfEditExp">วันที่หมดอายุ *</label><div class="field-col"><div class="input-box"><input id="sfEditExp" type="text" value="11 / 10 / 2566" placeholder="วว / ดด / ปปปป" onclick="openThaiDatePicker(this)" /><button type="button" class="date-trigger-btn" aria-label="เลือกวันที่หมดอายุ" onclick="openThaiDatePicker(document.getElementById('sfEditExp'))"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12.5" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M3 8.5H17M6.5 2.5V5.5M13.5 2.5V5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div></div></div>
                 </div>
 
                 <div class="form-section-sub">อาชีพ รายได้ และข้อมูลเปลี่ยนชื่อ-สกุล</div>
@@ -5164,6 +5284,145 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
       document.getElementById('sfFirstEn').value = 'KASIKORNBANK';
       document.getElementById('sfLastEn').value = 'KANTIMA';
       searchSfCustomers();
+    }
+
+    /* Thai Buddhist Era (พ.ศ.) Interactive Calendar Popover */
+    const THAI_MONTHS = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+    let CAL_ACTIVE_INPUT = null;
+    let CAL_VIEW_YEAR = 2026; // CE
+    let CAL_VIEW_MONTH = 0;   // 0-11
+    let CAL_SEL = null;       // { y, m, d } in CE
+
+    function parseThaiDateStr(str) {
+      const m = String(str || '').match(/(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(\d{4})/);
+      if (!m) return null;
+      const d = parseInt(m[1], 10);
+      const mo = parseInt(m[2], 10) - 1;
+      let y = parseInt(m[3], 10);
+      if (y > 2400) y -= 543;
+      if (mo < 0 || mo > 11 || d < 1 || d > 31) return null;
+      return { y, m: mo, d };
+    }
+
+    function ensureCalendarPopover() {
+      let pop = document.getElementById('dsThaiCalendar');
+      if (pop) return pop;
+      pop = document.createElement('div');
+      pop.id = 'dsThaiCalendar';
+      pop.className = 'ds-calendar-popover';
+      pop.setAttribute('role', 'dialog');
+      pop.setAttribute('aria-label', 'เลือกวันที่ (พ.ศ.)');
+      pop.innerHTML = `
+        <div class="ds-cal-header">
+          <button type="button" class="ds-cal-nav-btn" aria-label="เดือนก่อนหน้า" onclick="shiftThaiCalMonth(-1)">‹</button>
+          <div class="ds-cal-selects">
+            <select id="dsCalMonthSel" aria-label="เดือน" onchange="CAL_VIEW_MONTH=parseInt(this.value,10);renderThaiCalDays()"></select>
+            <select id="dsCalYearSel" aria-label="ปี พ.ศ." onchange="CAL_VIEW_YEAR=parseInt(this.value,10)-543;renderThaiCalDays()"></select>
+          </div>
+          <button type="button" class="ds-cal-nav-btn" aria-label="เดือนถัดไป" onclick="shiftThaiCalMonth(1)">›</button>
+        </div>
+        <div class="ds-cal-weekdays"><span>อา</span><span>จ</span><span>อ</span><span>พ</span><span>พฤ</span><span>ศ</span><span>ส</span></div>
+        <div class="ds-cal-days" id="dsCalDays"></div>
+        <div class="ds-cal-footer">
+          <button type="button" class="btn btn-outline btn-sm" onclick="pickThaiCalToday()">วันนี้</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeThaiDatePicker()">ปิด</button>
+        </div>`;
+      document.body.appendChild(pop);
+
+      const mSel = document.getElementById('dsCalMonthSel');
+      mSel.innerHTML = THAI_MONTHS.map((nm, idx) => `<option value="${idx}">${nm}</option>`).join('');
+      const ySel = document.getElementById('dsCalYearSel');
+      let yOpts = '';
+      for (let be = 2480; be <= 2595; be++) yOpts += `<option value="${be}">พ.ศ. ${be}</option>`;
+      ySel.innerHTML = yOpts;
+
+      document.addEventListener('click', (e) => {
+        if (!pop.classList.contains('is-open')) return;
+        if (pop.contains(e.target)) return;
+        if (CAL_ACTIVE_INPUT && CAL_ACTIVE_INPUT.closest('.input-box')?.contains(e.target)) return;
+        closeThaiDatePicker();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && pop.classList.contains('is-open')) closeThaiDatePicker();
+      });
+      return pop;
+    }
+
+    function openThaiDatePicker(inputEl) {
+      if (!inputEl) return;
+      const pop = ensureCalendarPopover();
+      CAL_ACTIVE_INPUT = inputEl;
+      const parsed = parseThaiDateStr(inputEl.value);
+      const now = new Date();
+      if (parsed) {
+        CAL_SEL = parsed;
+        CAL_VIEW_YEAR = parsed.y;
+        CAL_VIEW_MONTH = parsed.m;
+      } else {
+        CAL_SEL = null;
+        CAL_VIEW_YEAR = now.getFullYear();
+        CAL_VIEW_MONTH = now.getMonth();
+      }
+      renderThaiCalDays();
+      const box = inputEl.closest('.input-box') || inputEl;
+      const rect = box.getBoundingClientRect();
+      pop.classList.add('is-open');
+      const left = Math.min(rect.left, window.innerWidth - 312);
+      const spaceBelow = window.innerHeight - rect.bottom;
+      const top = spaceBelow >= 340 ? rect.bottom + 8 : Math.max(16, rect.top - 336);
+      pop.style.left = `${Math.max(16, left)}px`;
+      pop.style.top = `${top}px`;
+    }
+
+    function closeThaiDatePicker() {
+      const pop = document.getElementById('dsThaiCalendar');
+      if (pop) pop.classList.remove('is-open');
+      CAL_ACTIVE_INPUT = null;
+    }
+
+    function shiftThaiCalMonth(delta) {
+      CAL_VIEW_MONTH += delta;
+      if (CAL_VIEW_MONTH < 0) { CAL_VIEW_MONTH = 11; CAL_VIEW_YEAR -= 1; }
+      if (CAL_VIEW_MONTH > 11) { CAL_VIEW_MONTH = 0; CAL_VIEW_YEAR += 1; }
+      renderThaiCalDays();
+    }
+
+    function renderThaiCalDays() {
+      const mSel = document.getElementById('dsCalMonthSel');
+      const ySel = document.getElementById('dsCalYearSel');
+      const grid = document.getElementById('dsCalDays');
+      if (!grid) return;
+      mSel.value = String(CAL_VIEW_MONTH);
+      ySel.value = String(CAL_VIEW_YEAR + 543);
+      const firstDow = new Date(CAL_VIEW_YEAR, CAL_VIEW_MONTH, 1).getDay();
+      const daysInMonth = new Date(CAL_VIEW_YEAR, CAL_VIEW_MONTH + 1, 0).getDate();
+      const today = new Date();
+      let html = '';
+      for (let i = 0; i < firstDow; i++) html += '<span></span>';
+      for (let d = 1; d <= daysInMonth; d++) {
+        const isSel = CAL_SEL && CAL_SEL.y === CAL_VIEW_YEAR && CAL_SEL.m === CAL_VIEW_MONTH && CAL_SEL.d === d;
+        const isToday = today.getFullYear() === CAL_VIEW_YEAR && today.getMonth() === CAL_VIEW_MONTH && today.getDate() === d;
+        const cls = ['ds-cal-day', isSel ? 'is-selected' : '', isToday ? 'is-today' : ''].filter(Boolean).join(' ');
+        html += `<button type="button" class="${cls}" onclick="selectThaiCalDay(${d})">${d}</button>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    function selectThaiCalDay(day) {
+      if (!CAL_ACTIVE_INPUT) return;
+      const dd = String(day).padStart(2, '0');
+      const mm = String(CAL_VIEW_MONTH + 1).padStart(2, '0');
+      const be = CAL_VIEW_YEAR + 543;
+      CAL_ACTIVE_INPUT.value = `${dd} / ${mm} / ${be}`;
+      CAL_SEL = { y: CAL_VIEW_YEAR, m: CAL_VIEW_MONTH, d: day };
+      closeThaiDatePicker();
+    }
+
+    function pickThaiCalToday() {
+      const now = new Date();
+      CAL_VIEW_YEAR = now.getFullYear();
+      CAL_VIEW_MONTH = now.getMonth();
+      selectThaiCalDay(now.getDate());
     }
   </script>
 </body>

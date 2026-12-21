@@ -476,6 +476,126 @@ h1, h2, h3, h4, h5, h6, th, strong, b {
   color: var(--color-text-disabled);
   opacity: 1;
 }
+.date-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-icon-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  transition: color 0.14s ease, background-color 0.14s ease;
+}
+.date-trigger-btn:hover {
+  color: var(--color-icon-kbank);
+  background: var(--color-bg-kbank-subtle);
+}
+.ds-calendar-popover {
+  position: fixed;
+  z-index: 300;
+  width: 296px;
+  padding: var(--spacing-16);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-divider-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  display: none;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+.ds-calendar-popover.is-open { display: flex; }
+.ds-cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+}
+.ds-cal-nav-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-divider-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  color: var(--color-icon-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.ds-cal-nav-btn:hover {
+  border-color: var(--color-border-kbank);
+  color: var(--color-icon-kbank);
+  background: var(--color-bg-kbank-subtle);
+}
+.ds-cal-selects {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  flex: 1;
+}
+.ds-cal-selects select {
+  border: 1px solid var(--color-divider-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  padding: var(--spacing-4) var(--spacing-8);
+  cursor: pointer;
+  flex: 1;
+}
+.ds-cal-weekdays,
+.ds-cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--spacing-4);
+  text-align: center;
+}
+.ds-cal-weekdays span {
+  font-size: 12px;
+  line-height: 24px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+.ds-cal-day {
+  height: 32px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.ds-cal-day:hover {
+  background: var(--color-bg-kbank-subtle);
+  color: var(--color-text-kbank-strong);
+}
+.ds-cal-day.is-selected {
+  background: var(--color-bg-kbank);
+  color: var(--color-text-inverse);
+  font-weight: var(--font-weight-semibold);
+}
+.ds-cal-day.is-today:not(.is-selected) {
+  border: 1px solid var(--color-border-kbank);
+  color: var(--color-text-kbank);
+  font-weight: var(--font-weight-medium);
+}
+.ds-cal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--spacing-8);
+  border-top: 1px solid var(--color-divider-subtle);
+}
 .input-box input,
 .input-box select {
   border: none;
